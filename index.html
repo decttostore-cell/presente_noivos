@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presente dos Noivos</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #6a0dad; /* Roxo */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-family: "Lucida Calligraphy", cursive;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+    font-family: Georgia, serif;
+}
+
+.card img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 150px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+button {
+    background: #6a0dad; /* Roxo */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+#modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 350px;
+    width: 90%;
+    text-align: center;
+}
+
+.pix-box {
+    background: #eee;
+    padding: 10px;
+    border-radius: 5px;
+    word-break: break-all;
+    margin: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Elisangela & José</h1>
+    <p>Presente dos Noivos</p>
+</header>
+
+<div class="container">
+    <div class="grid">
+
+ <!-- PRODUTOS -->
+        <div class="card">
+
+            <img src="imagens/cafe.PNG" alt="1 Kg de café">
+            <h3>1 Kg de café</h3>
+            <div class="price">R$ 97,99</div>
+            <button onclick="abrirModal('1 Kg de café')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/academia.PNG" alt="1 mês de academia">
+            <h3>1 mês de academia para os noivos</h3>
+            <div class="price">R$ 189,90</div>
+            <button onclick="abrirModal('1 mês de academia para os noivos')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/cinema.PNG" alt="Cinema + pipoca">
+            <h3>1 par de ingresso para cinema + pipoca</h3>
+            <div class="price">R$ 85,90</div>
+            <button onclick="abrirModal('1 par de ingresso para cinema + pipoca')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/picanha.PNG" alt="10 KG de picanha">
+            <h3>10 KG de picanha para a festa de casamento</h3>
+            <div class="price">R$ 699,99</div>
+            <button onclick="abrirModal('10 KG de picanha para a festa de casamento')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/cartao.PNG" alt="Fatura do cartão">
+            <h3>Ajuda com a fatura do cartão de crédito dos noivos</h3>
+            <div class="price">R$ 145,90</div>
+            <button onclick="abrirModal('Ajuda com a fatura do cartão de crédito dos noivos')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/acessorios.PNG" alt="Acessórios casa">
+            <h3>Acessórios de última geração para a casa</h3>
+            <div class="price">R$ 120,99</div>
+            <button onclick="abrirModal('Acessórios de última geração para a casa')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/aviao.PNG" alt="Aviões de dinheiro">
+            <h3>Aviões de dinheiro do Silvio Santos</h3>
+            <div class="price">R$ 116,05</div>
+            <button onclick="abrirModal('Aviões de dinheiro do Silvio Santos')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/balanca.PNG" alt="Balanças">
+            <h3>Balança para os noivos não engordarem após o casamento</h3>
+            <div class="price">R$ 250,99</div>
+            <button onclick="abrirModal('Balança para os noivos não engordarem após o casamento')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/cafedamanha.PNG" alt="Café da manhã">
+            <h3>Café da manhã no dia seguinte para os noivos</h3>
+            <div class="price">R$ 149,90</div>
+            <button onclick="abrirModal('Café da manhã no dia seguinte para os noivos')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/capacete.PNG" alt="Capacete">
+            <h3>Capacete contra rolo de macarrão</h3>
+            <div class="price">R$ 79,99</div>
+            <button onclick="abrirModal('Capacete contra rolo de macarrão')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/cerveja.PNG" alt="Cerveja">
+            <h3>Cerveja preferida dos noivos para o dia da festa</h3>
+            <div class="price">R$ 546,90</div>
+            <button onclick="abrirModal('Cerveja preferida dos noivos para o dia da festa')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/cobertor.PNG" alt="Cobertor">
+            <h3>Cobertor para a noiva que está coberta de razão</h3>
+            <div class="price">R$ 120,90</div>
+            <button onclick="abrirModal('Cobertor para a noiva que está coberta de razão')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/curso.PNG" alt="Curso de culinária">
+            <h3>Curso de culinária para a noiva</h3>
+            <div class="price">R$ 125,90</div>
+            <button onclick="abrirModal('Curso de culinária para a noiva')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/oportunidade.PNG" alt="Parente favorito">
+            <h3>Grande oportunidade, seja nosso parente favorito</h3>
+            <div class="price">R$ 800,00</div>
+            <button onclick="abrirModal('Grande oportunidade, seja nosso parente favorito')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/buque.PNG" alt="Jogar buquê">
+            <h3>Jogar o buquê na sua direção</h3>
+            <div class="price">R$ 85,90</div>
+            <button onclick="abrirModal('Jogar o buquê na sua direção')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/levar.PNG" alt="Levar convidado">
+            <h3>Levar alguém que não foi convidado</h3>
+            <div class="price">R$ 199,90</div>
+            <button onclick="abrirModal('Levar alguém que não foi convidado')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/luademel.PNG" alt="Lua de mel">
+            <h3>Lua de mel</h3>
+            <div class="price">R$ 250,00</div>
+            <button onclick="abrirModal('Lua de mel')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/massagem.PNG" alt="Massagem relaxante">
+            <h3>Massagem relaxante para o noivo após ver a conta do casamento</h3>
+            <div class="price">R$ 175,90</div>
+            <button onclick="abrirModal('Massagem relaxante para o noivo após ver a conta do casamento')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/ressaca.PNG" alt="Remédio de ressaca">
+            <h3>Remédio de ressaca para os noivos</h3>
+            <div class="price">R$ 89,90</div>
+            <button onclick="abrirModal('Remédio de ressaca para os noivos')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/netflix.PNG" alt="NetFlix">
+            <h3>Um ano de NetFlix</h3>
+            <div class="price">R$ 250,89</div>
+            <button onclick="abrirModal('Um ano de NetFlix')">Presentear</button>
+        </div>
+
+        <div class="card">
+            <img src="imagens/whisky.PNG" alt="Whisky">
+            <h3>Whisky para a Noiva</h3>
+            <div class="price">R$ 99,90</div>
+            <button onclick="abrirModal('Whisky para a Noiva')">Presentear</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+    <div class="modal-content">
+        <h3 id="produto"></h3>
+        <p>Obrigado por nos presentear ❤️</p>
+
+        <p><strong>PIX:</strong></p>
+        <div class="pix-box" id="pix">33148175840</div>
+
+        <button onclick="copiarPix()">Copiar PIX</button>
+
+        <p style="margin-top:15px;">Ou escaneie o QR Code:</p>
+        <img id="qrcode" alt="QR Code PIX">
+
+        <br><br>
+        <button onclick="fecharModal()">Fechar</button>
+    </div>
+</div>
+
+<script>
+const pixChave = "33148175840";
+
+function abrirModal(produto) {
+    document.getElementById("produto").innerText = produto;
+    document.getElementById("modal").style.display = "flex";
+    gerarQRCode();
+}
+
+function fecharModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+function copiarPix() {
+    navigator.clipboard.writeText(pixChave);
+    alert("PIX copiado com sucesso!");
+}
+
+function gerarQRCode() {
+    const qr = document.getElementById("qrcode");
+    qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${pixChave}`;
+}
+</script>
+
+</body>
+</html>
